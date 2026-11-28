@@ -15,7 +15,8 @@ favorite-apps=['cinnamon-settings.desktop', 'org.gnome.Terminal.desktop', 'org.g
 panels-enabled=['1:0:bottom']
 panels-height=['1:40', '2:40', '3:40', '4:40']
 window-effect-speed=1
-[org/cinnamon/desktop/background]
+[org/cinnamon/desktop/applications]
+calculator=terminal=[org/cinnamon/desktop/background]
 picture-uri='file:///etc/illyria-default-lockscreen-nobrand.png'
 
 [org/cinnamon/desktop/interface]
