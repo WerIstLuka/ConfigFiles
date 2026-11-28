@@ -1,6 +1,5 @@
 #!/bin/python3
 
-import os
 import libGetConfig
 
 # to include a directory use `/*` at the end

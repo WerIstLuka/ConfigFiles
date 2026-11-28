@@ -1,6 +1,5 @@
 #!/bin/python3
 
-import os
 import libGetConfig
 
 # to include a directory use `/*` at the end
@@ -32,6 +31,7 @@ files = [
 	"/home/luka/.config/cinnamon/spices/transparent-panels@germanfr/*",
 	"/home/luka/.config/cinnamon/spices/user-shadows@nathan818fr/*",
 	"/home/luka/.config/fastfetch/config.jsonc",
+	"/home/luka/.config/gtk-3.0/bookmarks",
 	"/home/luka/.config/menus/*",
 	"/home/luka/.config/micro/bindings.json",
 	"/home/luka/.config/micro/colorschemes/*",

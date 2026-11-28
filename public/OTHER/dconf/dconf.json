@@ -13,6 +13,10 @@
 		"panels-height",
 		"window-effect-speed"
 	],
+	"org/cinnamon/desktop/applications": [
+		"calculator",
+		"terminal"
+	]
 	"org/cinnamon/desktop/background": "picture-uri",
 	"org/cinnamon/desktop/interface": [
 		"cursor-theme",

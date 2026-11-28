@@ -1,5 +1,7 @@
 #!/bin/bash
 
+set -e
+
 echo "this only works on systems with apt installed"
 echo "set mirror to fastest available to speed up install"
 read -r -p "enter \"done\" to continue: " continue
@@ -10,21 +12,46 @@ fi
 
 echo "updating and installing packages"
 sudo apt update && sudo apt upgrade -y
-sudo apt install -y steam dconf-cli openssh-server zoxide eza extrepo ghex gimp kdenlive obs-studio virt-manager libvirt-daemon-system libvirt-clients git gcc g++ openjdk-8-jdk openjdk-17-jdk radeontop scanmem geary micro lutris golang htop meld oathtool gh python3-pip xapp-vorbiscomment-thumbnailer
+sudo apt install -y steam dconf-cli openssh-server zoxide eza extrepo ghex gimp kdenlive obs-studio virt-manager libvirt-daemon-system libvirt-clients git gcc g++ openjdk-8-jdk openjdk-17-jdk radeontop scanmem geary micro lutris golang htop meld oathtool gh python3-pip xapp-vorbiscomment-thumbnailer supertuxcart
 #out of repo stuff
 sudo extrepo enable librewolf
 
-#gonna kill myself because of this
 cd OTHER/packages
+# legacy function, i'll keep it just in case. Might be useful
 downloadGitRelease(){
 	url=$(curl -i $1 | sed 's/\r$//' | grep -Po "(?<=location: ).+" | sed s/tag/download/)
 	wget $url/$2
 }
 
-downloadGitRelease "https://github.com/WerIstLuka/20.3-Mint-Y-Luka-Icons/releases/latest" "20.3-Mint-Y-Luka-Icons.deb"
-downloadGitRelease "https://github.com/WerIstLuka/20.3-Mint-Y-Luka-Themes/releases/latest" "20.3-Mint-Y-Luka-Themes.deb"
-downloadGitRelease "https://github.com/WerIstLuka/LukaMenu/releases/latest" "luka-menu.deb"
-cd ../..
+# legacy function, i'll keep it just in case. Might be useful
+getGitReleaseVersion(){
+	curl --silent "https://api.github.com/repos/$1/releases/latest" | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/' | cut -c 2-
+}
+
+# prefer to use this function for downloading from github
+getGitDirectLink(){
+	curl --silent "https://api.github.com/repos/$1/releases/latest" | grep -Po '(?<="browser_download_url": ").+(?=")'
+}
+
+wget $(getGitDirectLink "KSP-CKAN/CKAN" | grep ".deb")
+wget $(getGitDirectLink "robiot/xclicker" | grep ".deb" | grep "amd64")
+wget $(getGitDirectLink "WerIstLuka/20.3-Mint-Y-Luka-Icons" | grep ".deb")
+wget $(getGitDirectLink "WerIstLuka/20.3-Mint-Y-Luka-Themes" | grep ".deb")
+wget $(getGitDirectLink "WerIstLuka/ds3stop" | grep ".deb")
+wget $(getGitDirectLink "WerIstLuka/Int" | grep ".deb" | grep "amd64")
+wget $(getGitDirectLink "WerIstLuka/LukaMenu" | grep ".deb")
+wget $(getGitDirectLink "PrismLauncher/PrismLauncher" | grep "Linux-x86_64.AppImage$")
+wget $(getGitDirectLink "mullvad/mullvadvpn-app" | grep -v "beta" | grep "amd64.deb$")
+
+wget "https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=linux&arch=x64" -O discord.deb
+
+echo "https://www.spotify.com/us/download/linux" > ~/IMPORTANT_LINKS
+# mullvad vpn is already downloaded from github so I at least get a secure connection
+# but that will not get updated so I also put it in the file
+echo "https://mullvad.net/en/help/install-mullvad-app-linux#ubuntu-debian" > ~/IMPORTANT_LINKS
+echo "https://vencord.dev/download/#linux" > ~/IMPORTANT_LINKS
+echo "https://github.com/SpotX-Official/SpotX-Bash" > ~/IMPORTANT_LINKS
+echo "https://neutrino.ahwoo.com/#linux" > ~/IMPORTANT_LINKS
 
 wget https://dtinth.github.io/comic-mono-font/ComicMono.ttf -O ComicMono.ttf > /dev/null
 
