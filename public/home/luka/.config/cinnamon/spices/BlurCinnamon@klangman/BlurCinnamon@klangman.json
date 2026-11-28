@@ -314,7 +314,7 @@
             "Windows": 9
         },
         "description": "Show settings for component:",
-        "value": 5
+        "value": 9
     },
     "about-text": {
         "type": "custom",
@@ -842,7 +842,7 @@
         },
         "description": "Additional settings for",
         "tooltip": "Choose which effect's additional settings to show and edit.",
-        "value": 0
+        "value": 1
     },
     "monte-carlo-iterations": {
         "type": "custom",
@@ -855,7 +855,7 @@
         "step": 1,
         "dependency": "effect-specific-type=0",
         "tooltip": "Increasing number of iterations will make the blur appear smoother at the cost of some GPU power.",
-        "value": 5
+        "value": 64.0
     },
     "monte-carlo-use-base-pixel": {
         "type": "switch",
@@ -1136,7 +1136,7 @@
         "default": "rgb(0,0,0)",
         "dependency": "enable-panels-effects & component-selector=7 & !enable-panel-unique-settings & enable-panels-override",
         "tooltip": "Defines the color that is blended into the background, weighted by the tint strength above. Use black to dim the background or some other color for a color blend effect",
-        "value": "rgb(0,0,0)"
+        "value": "rgba(0,0,0,0)"
     },
     "panels-blurType": {
         "type": "combobox",
@@ -1157,7 +1157,7 @@
         "description": "Type of background effect",
         "tooltip": "What type of background effect should be applied",
         "dependency": "enable-panels-effects & component-selector=7 & !enable-panel-unique-settings & enable-panels-override",
-        "value": 4
+        "value": 3
     },
     "panels-radius": {
         "type": "custom",
@@ -1373,7 +1373,7 @@
         "default": 40,
         "step": 1,
         "dependency": "enable-notification-effects & component-selector=5 & enable-notification-override",
-        "value": 70.0
+        "value": 70
     },
     "notification-blendColor": {
         "type": "colorchooser",
