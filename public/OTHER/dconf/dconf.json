@@ -47,7 +47,13 @@
 		"command",
 		"name"
 	],
-	"org/cinnamon/desktop/notifications": "display-notifications",
+	"org/cinnamon/desktop/notifications": [
+		"application-children",
+		"display-notifications",
+		"fullscreen-notifications",
+		"notification-duration"
+	],
+	"org/cinnamon/desktop/notifications/application/discord": "enabled",
 	"org/cinnamon/desktop/peripherals/mouse": [
 		"accel-profile",
 		"speed"
