@@ -121,6 +121,9 @@
 		<Include>
 			<Filename>mullvad-vpn.desktop</Filename>
 		</Include>
+		<Exclude>
+			<Filename>org.gnome.seahorse.Application.desktop</Filename>
+		</Exclude>
 	</Menu>
 	<DefaultLayout inline="false"/>
 	<Menu>

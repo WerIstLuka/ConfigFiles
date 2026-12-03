@@ -71,7 +71,8 @@
                 "blurType",
                 "show-blur-info",
                 "radius",
-                "saturation"
+                "saturation",
+                "grain"
             ]
         },
         "effect-specific-settings": {
@@ -112,6 +113,7 @@
                 "overview-blurType",
                 "overview-radius",
                 "overview-saturation",
+                "overview-grain",
                 "osd-warning",
                 "enable-osd-override",
                 "allow-transparent-color-osd",
@@ -122,6 +124,7 @@
                 "osd-blurType",
                 "osd-radius",
                 "osd-saturation",
+                "osd-grain",
                 "expo-warning",
                 "enable-expo-override",
                 "expo-opacity",
@@ -129,17 +132,22 @@
                 "expo-blurType",
                 "expo-radius",
                 "expo-saturation",
+                "expo-grain",
                 "panel-warning",
                 "enable-panels-override",
                 "allow-transparent-color-panels",
                 "no-panel-effects-maximized",
                 "hover-brighten-panels",
+                "dim-panel-hover",
+                "dim-panel-hover-opacity",
+                "dim-panel-hover-color",
                 "enable-panel-unique-settings",
                 "panels-opacity",
                 "panels-blendColor",
                 "panels-blurType",
                 "panels-radius",
                 "panels-saturation",
+                "panels-grain",
                 "panel-unique-settings",
                 "popup-warning",
                 "enable-popup-override",
@@ -153,6 +161,7 @@
                 "popup-blurType",
                 "popup-radius",
                 "popup-saturation",
+                "popup-grain",
                 "desktop-warning",
                 "enable-desktop-override",
                 "desktop-without-focus",
@@ -162,6 +171,7 @@
                 "desktop-blurType",
                 "desktop-radius",
                 "desktop-saturation",
+                "desktop-grain",
                 "notification-warning",
                 "enable-notification-override",
                 "allow-transparent-color-notifications",
@@ -170,6 +180,7 @@
                 "notification-blurType",
                 "notification-radius",
                 "notification-saturation",
+                "notification-grain",
                 "notification-test-button",
                 "appswitcher-warning",
                 "enable-appswitcher-override",
@@ -183,6 +194,7 @@
                 "appswitcher-blurType",
                 "appswitcher-radius",
                 "appswitcher-saturation",
+                "appswitcher-grain",
                 "tooltips-warning",
                 "enable-tooltips-override",
                 "allow-transparent-color-tooltips",
@@ -191,6 +203,7 @@
                 "tooltips-blurType",
                 "tooltips-radius",
                 "tooltips-saturation",
+                "tooltips-grain",
                 "windows-warning",
                 "windows-inclusion-list",
                 "windows-label",
@@ -208,6 +221,7 @@
                 "desklets-blurType",
                 "desklets-radius",
                 "desklets-saturation",
+                "desklets-grain",
                 "desklets-list",
                 "desklets-auto",
                 "desklets-label",
@@ -342,7 +356,7 @@
         "description": "Panels  (Please read tooltip)",
         "tooltip": "Apply effects to the Panels. This option should work well with most dark desktop themes but light themes could also be made to work with some creative use of the tint color settings and an appropriate background image. It overrides some themes settings to achieve a (semi-)transparent panel so that the blurred background is visible.",
         "default": true,
-        "value": true
+        "value": false
     },
     "enable-popup-effects": {
         "type": "switch",
@@ -656,6 +670,14 @@
                 "max": 100
             },
             {
+                "id": "grain",
+                "title": "Grain",
+                "type": "integer",
+                "default": 2,
+                "min": 0,
+                "max": 10
+            },
+            {
                 "id": "customCSS",
                 "title": "Custom CSS",
                 "type": "string",
@@ -764,6 +786,34 @@
         "default": false,
         "value": false
     },
+    "dim-panel-hover": {
+        "type": "switch",
+        "description": "Dim the background of hovered panel applets",
+        "dependency": "enable-panels-effects & component-selector=7 & allow-transparent-color-panels",
+        "tooltip": "Replace the theme's solid highlight shown when the mouse hovers over a panel applet with a darkened (or tinted) view of the blurred panel background.",
+        "default": true,
+        "value": true
+    },
+    "dim-panel-hover-opacity": {
+        "type": "custom",
+        "file": "CustomWidgets.py",
+        "widget": "CompactScale",
+        "description": "Hover dimming strength (%)",
+        "min": 0,
+        "max": 100,
+        "default": 30,
+        "step": 1,
+        "dependency": "enable-panels-effects & component-selector=7 & allow-transparent-color-panels & dim-panel-hover",
+        "value": 30
+    },
+    "dim-panel-hover-color": {
+        "type": "colorchooser",
+        "description": "Hover dimming color",
+        "default": "rgb(0,0,0)",
+        "dependency": "enable-panels-effects & component-selector=7 & allow-transparent-color-panels & dim-panel-hover",
+        "tooltip": "The color blended over the panel background behind a hovered applet, weighted by the strength above. Use black to darken, or white to lighten.",
+        "value": "rgb(0,0,0)"
+    },
     "opacity": {
         "type": "custom",
         "file": "CustomWidgets.py",
@@ -833,6 +883,18 @@
         "default": 100,
         "value": 100
     },
+    "grain": {
+        "type": "custom",
+        "file": "CustomWidgets.py",
+        "widget": "CompactScale",
+        "description": "Blur grain",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "tooltip": "Adds a fine grain to the blur that hides the bands its smooth gradients would otherwise show. Raise it if bands still show, for example through a translucent window, or set it to 0 to turn it off.",
+        "default": 2,
+        "value": 2
+    },
     "effect-specific-type": {
         "type": "combobox",
         "default": 0,
@@ -855,7 +917,7 @@
         "step": 1,
         "dependency": "effect-specific-type=0",
         "tooltip": "Increasing number of iterations will make the blur appear smoother at the cost of some GPU power.",
-        "value": 64.0
+        "value": 64
     },
     "monte-carlo-use-base-pixel": {
         "type": "switch",
@@ -1057,6 +1119,19 @@
         "default": 100,
         "value": 100
     },
+    "overview-grain": {
+        "type": "custom",
+        "file": "CustomWidgets.py",
+        "widget": "CompactScale",
+        "description": "Blur grain",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "dependency": "enable-overview-effects & component-selector=6 & overview-blurType>1 & enable-overview-override",
+        "tooltip": "Adds a fine grain to the blur that hides the bands its smooth gradients would otherwise show. Raise it if bands still show, for example through a translucent window, or set it to 0 to turn it off.",
+        "default": 2,
+        "value": 2
+    },
     "expo-opacity": {
         "type": "custom",
         "file": "CustomWidgets.py",
@@ -1117,6 +1192,19 @@
         "dependency": "enable-expo-effects & component-selector=3 & enable-expo-override",
         "default": 100,
         "value": 100
+    },
+    "expo-grain": {
+        "type": "custom",
+        "file": "CustomWidgets.py",
+        "widget": "CompactScale",
+        "description": "Blur grain",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "tooltip": "Adds a fine grain to the blur that hides the bands its smooth gradients would otherwise show. Raise it if bands still show, for example through a translucent window, or set it to 0 to turn it off.",
+        "default": 2,
+        "dependency": "enable-expo-effects & component-selector=3 & expo-blurType>1 & enable-expo-override",
+        "value": 2
     },
     "panels-opacity": {
         "type": "custom",
@@ -1184,6 +1272,19 @@
         "default": 100,
         "dependency": "enable-panels-effects & component-selector=7 & !enable-panel-unique-settings & enable-panels-override & panels-blurType!=3",
         "value": 100
+    },
+    "panels-grain": {
+        "type": "custom",
+        "file": "CustomWidgets.py",
+        "widget": "CompactScale",
+        "description": "Blur grain",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "tooltip": "Adds a fine grain to the blur that hides the bands its smooth gradients would otherwise show. Raise it if bands still show, for example through a translucent window, or set it to 0 to turn it off.",
+        "default": 2,
+        "dependency": "enable-panels-effects & component-selector=7 & !enable-panel-unique-settings & panels-blurType>1 & panels-blurType!=3 & enable-panels-override",
+        "value": 2
     },
     "popup-applet-menu-effects": {
         "type": "switch",
@@ -1286,6 +1387,19 @@
         "default": 100,
         "value": 100
     },
+    "popup-grain": {
+        "type": "custom",
+        "file": "CustomWidgets.py",
+        "widget": "CompactScale",
+        "description": "Blur grain",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "tooltip": "Adds a fine grain to the blur that hides the bands its smooth gradients would otherwise show. Raise it if bands still show, for example through a translucent window, or set it to 0 to turn it off.",
+        "default": 2,
+        "dependency": "enable-popup-effects & component-selector=4 & popup-blurType>1 & popup-blurType!=3 & enable-popup-override",
+        "value": 2
+    },
     "desktop-without-focus": {
         "type": "switch",
         "description": "Only apply effect settings if the desktop is not in focus",
@@ -1363,6 +1477,19 @@
         "dependency": "enable-desktop-effects & component-selector=2 & enable-desktop-override",
         "value": 100
     },
+    "desktop-grain": {
+        "type": "custom",
+        "file": "CustomWidgets.py",
+        "widget": "CompactScale",
+        "description": "Blur grain",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "tooltip": "Adds a fine grain to the blur that hides the bands its smooth gradients would otherwise show. Raise it if bands still show, for example through a translucent window, or set it to 0 to turn it off.",
+        "default": 2,
+        "dependency": "enable-desktop-effects & component-selector=2 & desktop-blurType>1 & enable-desktop-override",
+        "value": 2
+    },
     "notification-opacity": {
         "type": "custom",
         "file": "CustomWidgets.py",
@@ -1429,6 +1556,19 @@
         "dependency": "enable-notification-effects & component-selector=5 & enable-notification-override & notification-blurType!=3",
         "default": 100,
         "value": 100
+    },
+    "notification-grain": {
+        "type": "custom",
+        "file": "CustomWidgets.py",
+        "widget": "CompactScale",
+        "description": "Blur grain",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "tooltip": "Adds a fine grain to the blur that hides the bands its smooth gradients would otherwise show. Raise it if bands still show, for example through a translucent window, or set it to 0 to turn it off.",
+        "default": 2,
+        "dependency": "enable-notification-effects & component-selector=5 & notification-blurType>1 & notification-blurType!=3 & enable-notification-override",
+        "value": 2
     },
     "notification-test-button": {
         "type": "button",
@@ -1527,6 +1667,19 @@
         "default": 100,
         "value": 100
     },
+    "appswitcher-grain": {
+        "type": "custom",
+        "file": "CustomWidgets.py",
+        "widget": "CompactScale",
+        "description": "Blur grain",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "tooltip": "Adds a fine grain to the blur that hides the bands its smooth gradients would otherwise show. Raise it if bands still show, for example through a translucent window, or set it to 0 to turn it off.",
+        "default": 2,
+        "dependency": "enable-appswitcher-effects & component-selector=0 & appswitcher-blurType>1 & enable-appswitcher-override",
+        "value": 2
+    },
     "tooltips-opacity": {
         "type": "custom",
         "file": "CustomWidgets.py",
@@ -1594,6 +1747,19 @@
         "default": 100,
         "value": 100
     },
+    "tooltips-grain": {
+        "type": "custom",
+        "file": "CustomWidgets.py",
+        "widget": "CompactScale",
+        "description": "Blur grain",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "tooltip": "Adds a fine grain to the blur that hides the bands its smooth gradients would otherwise show. Raise it if bands still show, for example through a translucent window, or set it to 0 to turn it off.",
+        "default": 2,
+        "dependency": "enable-tooltips-effects & component-selector=8 & tooltips-blurType>1 & tooltips-blurType!=3 & enable-tooltips-override",
+        "value": 2
+    },
     "desklets-opacity": {
         "type": "custom",
         "file": "CustomWidgets.py",
@@ -1659,6 +1825,19 @@
         "default": 100,
         "dependency": "enable-desklet-effects & component-selector=1 & !enable-desklets-unique-settings & enable-desklets-override",
         "value": 100
+    },
+    "desklets-grain": {
+        "type": "custom",
+        "file": "CustomWidgets.py",
+        "widget": "CompactScale",
+        "description": "Blur grain",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "tooltip": "Adds a fine grain to the blur that hides the bands its smooth gradients would otherwise show. Raise it if bands still show, for example through a translucent window, or set it to 0 to turn it off.",
+        "default": 2,
+        "dependency": "enable-desklet-effects & component-selector=1 & !enable-desklets-unique-settings & desklets-blurType>1 & enable-desklets-override",
+        "value": 2
     },
     "osd-slider-effects": {
         "type": "switch",
@@ -1740,6 +1919,19 @@
         "dependency": "enable-osd-effects & component-selector=10 &  enable-osd-override",
         "value": 100
     },
+    "osd-grain": {
+        "type": "custom",
+        "file": "CustomWidgets.py",
+        "widget": "CompactScale",
+        "description": "Blur grain",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "tooltip": "Adds a fine grain to the blur that hides the bands its smooth gradients would otherwise show. Raise it if bands still show, for example through a translucent window, or set it to 0 to turn it off.",
+        "default": 2,
+        "dependency": "enable-osd-effects & component-selector=10 & osd-blurType>1 & enable-osd-override",
+        "value": 2
+    },
     "windows-inclusion-list": {
         "type": "list",
         "height": 220,
@@ -1820,6 +2012,14 @@
                 "default": 100,
                 "min": 0,
                 "max": 100
+            },
+            {
+                "id": "grain",
+                "title": "Grain",
+                "type": "integer",
+                "default": 2,
+                "min": 0,
+                "max": 10
             },
             {
                 "id": "corner_radius",
@@ -2171,6 +2371,14 @@
                 "default": 100,
                 "min": 0,
                 "max": 100
+            },
+            {
+                "id": "grain",
+                "title": "Grain",
+                "type": "integer",
+                "default": 2,
+                "min": 0,
+                "max": 10
             }
         ],
         "tooltip": "The \"Enabled\" check box controls which Desklets will have effects applied. The \"Custom\" check box controls if a Desklet will use the generic effect settings or the custom settings defined in this table. The custom settings can be modified by double clicking on a table row.",
@@ -2180,7 +2388,7 @@
     "ext-version": {
         "type": "generic",
         "default": "",
-        "value": "2.7.1"
+        "value": "2.8.0"
     },
     "new-install": {
         "type": "generic",
@@ -2192,5 +2400,5 @@
         "default": false,
         "value": false
     },
-    "__md5__": "0e42f40bdf5bb2c3cc817eb3c649da1c"
+    "__md5__": "8d4504dc1a66a04eafe63c42f4580344"
 }
