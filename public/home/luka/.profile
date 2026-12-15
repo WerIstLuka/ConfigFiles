@@ -27,3 +27,4 @@ if [ -d "$HOME/.local/bin" ] ; then
 fi
 export CARGO_HOME="/home/luka/Code/Rust/Cargo"
 export GOPATH="/home/luka/.local/share/GoPath"
+export XCURSOR_THEME="Luka Cursor"
