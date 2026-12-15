@@ -16,8 +16,9 @@ HISTCONTROL=ignoreboth
 shopt -s histappend
 
 # for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
-HISTSIZE=1000000
-HISTFILESIZE=200000
+HISTSIZE=999999999
+HISTFILESIZE=999999999
+HISTTIMEFORMAT="%Y/%m/%d %H:%M:%S > "
 
 # check the window size after each command and, if necessary,
 # update the values of LINES and COLUMNS.
