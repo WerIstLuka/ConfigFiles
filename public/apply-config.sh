@@ -16,7 +16,6 @@ sudo apt install -y steam dconf-cli openssh-server zoxide eza extrepo ghex gimp 
 #out of repo stuff
 sudo extrepo enable librewolf
 
-cd OTHER/packages
 # legacy function, i'll keep it just in case. Might be useful
 downloadGitRelease(){
 	url=$(curl -i $1 | sed 's/\r$//' | grep -Po "(?<=location: ).+" | sed s/tag/download/)
@@ -32,6 +31,8 @@ getGitReleaseVersion(){
 getGitDirectLink(){
 	curl --silent "https://api.github.com/repos/$1/releases/latest" | grep -Po '(?<="browser_download_url": ").+(?=")'
 }
+
+pushd OTHER/packages
 
 wget $(getGitDirectLink "KSP-CKAN/CKAN" | grep ".deb")
 wget $(getGitDirectLink "robiot/xclicker" | grep ".deb" | grep "amd64")
@@ -56,9 +57,11 @@ echo "https://neutrino.ahwoo.com/#linux" > ~/IMPORTANT_LINKS
 
 wget https://dtinth.github.io/comic-mono-font/ComicMono.ttf -O ComicMono.ttf > /dev/null
 
+popd
+
 sudo apt update
 sudo apt install librewolf -y
-sudo dpkg -i ./OTHER/packages/*.deb
+sudo apt deb ./OTHER/packages/*.deb
 
 sudo chown -R root:root etc
 sudo cp -r etc /
