@@ -66,8 +66,8 @@ sudo apt deb ./OTHER/packages/*.deb
 
 sudo chown -R root:root etc
 sudo cp -r etc /
-sudo chown root:root ComicMono.ttf
-sudo mv ComicMono.ttf /usr/share/fonts
+sudo chown root:root ./OTHER/packages/ComicMono.ttf
+sudo mv ./OTHER/packages/ComicMono.ttf /usr/share/fonts
 
 echo "installing applets"
 git clone https://github.com/linuxmint/cinnamon-spices-applets > /dev/null
