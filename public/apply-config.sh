@@ -41,7 +41,8 @@ wget $(getGitDirectLink "WerIstLuka/ds3stop" | grep ".deb")
 wget $(getGitDirectLink "WerIstLuka/Int" | grep ".deb" | grep "amd64")
 wget $(getGitDirectLink "WerIstLuka/LukaMenu" | grep ".deb")
 wget $(getGitDirectLink "PrismLauncher/PrismLauncher" | grep "Linux-x86_64.AppImage$")
-wget $(getGitDirectLink "mullvad/mullvadvpn-app" | grep -v "beta" | grep "amd64.deb$")
+# wget $(getGitDirectLink "mullvad/mullvadvpn-app" | grep -v "beta" | grep "amd64.deb$")
+# mullvad changed something with their github releases
 
 wget "https://discord.com/api/downloads/distributions/app/installers/latest?channel=stable&platform=linux&arch=x64" -O discord.deb
 
