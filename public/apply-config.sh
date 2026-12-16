@@ -34,7 +34,8 @@ getGitDirectLink(){
 
 pushd OTHER/packages
 
-wget $(getGitDirectLink "KSP-CKAN/CKAN" | grep ".deb")
+# wget $(getGitDirectLink "KSP-CKAN/CKAN" | grep ".deb")
+# ckan broken
 wget $(getGitDirectLink "robiot/xclicker" | grep ".deb" | grep "amd64")
 wget $(getGitDirectLink "WerIstLuka/20.3-Mint-Y-Luka-Icons" | grep ".deb")
 wget $(getGitDirectLink "WerIstLuka/20.3-Mint-Y-Luka-Themes" | grep ".deb")
