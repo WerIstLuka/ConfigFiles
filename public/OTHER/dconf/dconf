@@ -11,9 +11,10 @@ desklet-snap-interval=25
 enabled-applets=['panel1:left:5:xapp-status@cinnamon.org:4', 'panel1:right:7:network@cinnamon.org:10', 'panel1:right:8:sound@cinnamon.org:11', 'panel1:right:9:calendar@cinnamon.org:13', 'panel1:left:1:spacer@cinnamon.org:19', 'panel1:center:0:grouped-window-list@cinnamon.org:25', 'panel1:left:0:LukaMenu@luka:73', 'panel1:left:2:gpumonitor@axel358:80', 'panel1:right:5:multicore-sys-monitor@ccadeptic23:82', 'panel1:right:4:cpu-monitor-text@gnemonix:83', 'panel1:right:6:mem-monitor-text@datanom.net:84', 'panel1:left:4:spacer@cinnamon.org:89']
 enabled-desklets=@as []
 enabled-extensions=['compiz-windows-effect@hermes83.github.com', 'opacity-slider@neatnit', 'opacify@anish.org', 'user-shadows@nathan818fr', 'transparent-panels@germanfr', 'BlurCinnamon@klangman']
-favorite-apps=['cinnamon-settings.desktop', 'org.gnome.Terminal.desktop', 'org.gnome.Screenshot.desktop', 'nemo.desktop']
+favorite-apps=['cinnamon-settings.desktop', 'org.gnome.Terminal.desktop', 'cinnamon-screenshot.desktop', 'nemo.desktop']
 panels-enabled=['1:0:bottom']
 panels-height=['1:40', '2:40', '3:40', '4:40']
+panel-zone-icon-sizes='[{"panelId": 1, "left": 24, "center": 32, "right": 24}]'
 window-effect-speed=1
 [org/cinnamon/desktop/applications/calculator]
 exec='gnome-calculator'
@@ -240,14 +241,14 @@ selection-menu-pin=false
 search-content-case-sensitive=false
 search-content-use-regex=false
 search-file-case-sensitive=false
-search-files-recursively=false
+search-files-recursively=true
 search-reverse-sort=true
 search-sort-column='where'
 [org/nemo/window-state]
 devices-expanded=true
-network-expanded=false
+network-expanded=true
 sidebar-bookmark-breakpoint=3
-sidebar-width=225
+sidebar-width=224
 start-with-sidebar=true
 [org/virt-manager/virt-manager]
 xmleditor-enabled=true

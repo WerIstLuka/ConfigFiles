@@ -11,6 +11,7 @@
 		"favorite-apps",
 		"panels-enabled",
 		"panels-height",
+		"panel-zone-icon-sizes",
 		"window-effect-speed"
 	],
 	"org/cinnamon/desktop/applications/calculator": "exec",
