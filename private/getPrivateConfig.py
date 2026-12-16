@@ -20,7 +20,6 @@ files = [
 	"/home/luka/.local/share/zoxide/db.zo",
 	"/home/luka/.ssh/config",
 	"/home/luka/.ssh/id_rsa*",
-
 ]
 
 libGetConfig.CopyFiles(files)
