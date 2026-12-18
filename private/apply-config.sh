@@ -10,8 +10,8 @@ f
 echo "applying .config"
 cp -r home/luka/.config ~/
 
-# echo "applying .local"
-# cp -r home/luka/.local ~/
+echo "applying .local"
+cp -r home/luka/.local ~/
 
 # echo "applying dconf settings"
 # dconf load / < dconf/dconf
