@@ -129,9 +129,6 @@
 	<Menu>
 		<Name>luka-music-images-and-video</Name>
 		<Directory>luka-music-images-and-video.directory</Directory>
-		<Include>
-			<Filename>org.gnome.Screenshot.desktop</Filename>
-		</Include>
 		<AppDir>/home/luka/.local/share/applications</AppDir>
 		<Include>
 			<Filename>hypnotix.desktop</Filename>
@@ -156,6 +153,9 @@
 		</Include>
 		<Include>
 			<Filename>gimp.desktop</Filename>
+		</Include>
+		<Include>
+			<Filename>cinnamon-screenshot.desktop</Filename>
 		</Include>
 	</Menu>
 	<Layout>
